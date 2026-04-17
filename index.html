@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Pacífico App</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: sans-serif;
+      background-color: #e8f5e9;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 30px 16px;
+    }
+
+    .app {
+      background: white;
+      border-radius: 20px;
+      max-width: 380px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #ddd;
+    }
+
+    .header {
+      background-color: #1D9E75;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .header h1 { color: #E1F5EE; font-size: 26px; font-weight: 600; margin-bottom: 6px; }
+    .header p  { color: #9FE1CB; font-size: 13px; }
+
+    .modulos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .modulo {
+      border-radius: 12px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .modulo:hover { transform: scale(1.03); }
+    .modulo h3   { font-size: 13px; margin-bottom: 5px; }
+    .modulo p    { font-size: 11px; opacity: 0.8; }
+
+    .mod-gastronomia { background: #FAEEDA; color: #633806; }
+    .mod-medicina    { background: #E1F5EE; color: #085041; }
+    .mod-musica      { background: #EEEDFE; color: #3C3489; }
+    .mod-oral        { background: #FAECE7; color: #712B13; }
+
+    .footer {
+      margin: 0 16px 16px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer span { font-size: 11px; color: #888; }
+    .badge {
+      background: #E1F5EE; color: #085041;
+      font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* pantalla de detalle */
+    .detalle {
+      display: none;
+      padding: 20px 16px;
+    }
+
+    .detalle.activo { display: block; }
+
+    .detalle-header {
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .detalle h2 { font-size: 18px; margin-bottom: 6px; }
+    .detalle-body {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .btn-volver {
+      display: inline-block;
+      background: #1D9E75;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-volver:hover { background: #0F6E56; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>Mi Pacífico App</h1>
+    <p>Patrimonio digital del litoral</p>
+    <p>Mg. LUIS EDUARDO RODALLEGA</p>
+  </div>
+
+  <!-- PANTALLA INICIO -->
+  <div id="inicio">
+    <div class="modulos">
+      <div class="modulo mod-gastronomia" onclick="abrirModulo('gastronomia')">
+        <h3>Gastronomía</h3>
+        <p>Recetas y sabores del Pacífico</p>
+      </div>
+      <div class="modulo mod-medicina" onclick="abrirModulo('medicina')">
+        <h3>Medicina tradicional</h3>
+        <p>Plantas y saberes ancestrales</p>
+      </div>
+      <div class="modulo mod-musica" onclick="abrirModulo('musica')">
+        <h3>Música y danzas</h3>
+        <p>Currulao, bunde, chirimía</p>
+      </div>
+      <div class="modulo mod-oral" onclick="abrirModulo('oral')">
+        <h3>Tradición oral</h3>
+        <p>Historias de los mayores</p>
+      </div>
+    </div>
+    <div class="footer">
+      <span>Río Naya · Valle del Cauca</span>
+      <span class="badge">funciona offline</span>
+    </div>
+  </div>
+
+  <!-- PANTALLAS DE DETALLE -->
+  <div class="detalle" id="gastronomia">
+    <div class="detalle-header" style="background:#FAEEDA; color:#633806;">
+      <h2>Gastronomía</h2>
+      <p style="font-size:13px;">Sabores del litoral Pacífico</p>
+    </div>
+    <div class="detalle-body">
+      El encocao, la sopa de piangua, el tapao de pescado... La cocina del Pacífico es soberanía alimentaria. Recetas documentadas con las comunidades del río Naya, usando ingredientes locales como el naidí, el chontaduro y las hierbas de azotea.
+    </div>
+    <button class="btn-volver" onclick="volver()">← Volver al inicio</button>
+  </div>
+
+  <div class="detalle" id="medicina">
+    <div class="detalle-header" style="background:#E1F5EE; color:#085041;">
+      <h2>Medicina tradicional</h2>
+      <p style="font-size:13px;">Plantas y saberes ancestrales</p>
+    </div>
+    <div class="detalle-body">
+      Las parteras, los sabedores y las plantas de azotea son el sistema de salud ancestral del Pacífico. Este módulo recoge conocimientos de etnobotánica del río Naya: plantas medicinales, usos tradicionales y las voces de quienes los preservan.
+    </div>
+    <button class="btn-volver" onclick="volver()">← Volver al inicio</button>
+  </div>
+
+  <div class="detalle" id="musica">
+  <div class="detalle-header" style="background:#EEEDFE; color:#3C3489;">
+    <h2>Música y danzas</h2>
+    <p style="font-size:13px;">Expresiones ancestrales del Pacífico colombiano</p>
+  </div>
+
+  <div class="detalle-body">
+
+    <h3 style="color:#3C3489; margin-bottom:8px;">1. Ritmos musicales</h3>
+    <p>Los ritmos del Pacífico revelan supervivencias afroamericanas, españolas e indígenas. Se clasifican en tres modalidades:</p>
+
+    <p style="margin-top:12px;"><strong>Conjunto de Marimba</strong></p>
+    <p>Currulao · Bambuco viejo · Bereju · Pango marabajeño · Patacore · Juga · Bunde</p>
+
+    <p style="margin-top:12px;"><strong>Conjunto de Chirimía</strong></p>
+    <p>Levanta polvo · Abozao · Polka · Pasillo chocoano</p>
+
+    <p style="margin-top:12px;"><strong>Conjunto Libre</strong></p>
+    <p>Fusión de ritmos tradicionales del Pacífico con instrumentos del interior y exterior del país.</p>
+
+    <p style="margin-top:12px;"><strong>Festival Petronio Álvarez</strong></p>
+    <p>Festival de música folclórica del Pacífico que se realiza cada agosto en Cali. Rinde homenaje a Patricio Romano Petronio Álvarez Quintero (1914–1966), resaltando compositores, grupos e investigadores de la música afrocolombiana.</p>
+
+    <hr style="border:none; border-top:1px solid #ddd; margin:20px 0;">
+
+    <h3 style="color:#3C3489; margin-bottom:8px;">2. Bailes y danzas</h3>
+    <p>Representación cultural y ancestral de las vivencias comunitarias: siembra, conquista y ritos fúnebres.</p>
+
+    <p style="margin-top:12px;"><strong>Danza de pañuelo</strong></p>
+    <p>Currulao · Bambuco viejo · Bunde · Juga cruzada</p>
+
+    <p style="margin-top:12px;"><strong>Danza de movimiento</strong></p>
+    <p>Jota chocoana · El pizón · Contradanza · Abozao · Tamborito · Redondel</p>
+
+    <hr style="border:none; border-top:1px solid #ddd; margin:20px 0;">
+
+    <h3 style="color:#3C3489; margin-bottom:8px;">3. Instrumentos musicales</h3>
+
+    <p style="margin-top:12px;"><strong>Marimba de Chonta</strong></p>
+    <p>Tubos de resonancia en guadua y láminas de madera de chonta.</p>
+
+    <p style="margin-top:12px;"><strong>Guasá</strong></p>
+    <p>Tubo de guadua con semillas secas o piedrecillas en su interior.</p>
+
+    <p style="margin-top:12px;"><strong>Cununo hembra y macho</strong></p>
+    <p>Instrumento de madera y piel de venado. El macho tiene sonido grave; la hembra, sonido agudo.</p>
+
+    <p style="margin-top:12px;"><strong>Bombo hembra y macho</strong></p>
+    <p>Percusión de dos membranas en madera de balso, cedro o chimbuza. El macho es golpeador (sonido grave); la hembra es arrulladora.</p>
+
+    <hr style="border:none; border-top:1px solid #ddd; margin:20px 0;">
+
+    <h3 style="color:#3C3489; margin-bottom:8px;">4. Vestimentas y accesorios</h3>
+    <p>Sombrero · Pañuelo · Turbante</p>
+    <p style="margin-top:8px;">El uniforme blanco se usa para el Currulao y el Bambuco viejo. Otros uniformes acompañan las danzas de movimiento y algunas danzas de pañuelo.</p>
+
+  </div>
+
+  <button class="btn-volver" onclick="volver()">← Volver al inicio</button>
+</div>
+
+  <div class="detalle" id="oral">
+    <div class="detalle-header" style="background:#FAECE7; color:#712B13;">
+      <h2>Tradición oral</h2>
+      <p style="font-size:13px;">Historias y voces de los mayores</p>
+    </div>
+    <div class="detalle-body">
+      Los mayores del Naya son archivos vivos. Este módulo recoge historias, mitos y narraciones del territorio, preservando la oralidad como mecanismo de resistencia cultural y transmisión generacional entre las comunidades ribereñas.
+    </div>
+    <button class="btn-volver" onclick="volver()">← Volver al inicio</button>
+  </div>
+
+</div>
+
+<script>
+  function abrirModulo(id) {
+    document.getElementById('inicio').style.display = 'none';
+    document.getElementById(id).classList.add('activo');
+  }
+
+  function volver() {
+    document.querySelectorAll('.detalle').forEach(d => d.classList.remove('activo'));
+    document.getElementById('inicio').style.display = 'block';
+  }
+</script>
+</body>
+</html>
